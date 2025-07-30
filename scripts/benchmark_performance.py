@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """
-Script para comparar performance com e sem multiprocessing
+TCC - Classificação de Pneumonia com CNN
+Script: Benchmark de Performance
+
+Autor: Eduardo Dias dos Santos
+Descrição: Comparação de performance entre diferentes configurações de processamento
+Uso: python benchmark_performance.py
 """
 
 import time

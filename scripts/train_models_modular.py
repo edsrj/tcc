@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """
-Abordagem modular para treinar modelos individualmente
-Permite customização específica por arquitetura
+TCC - Classificação de Pneumonia com CNN
+Script: Treinamento Modular de Modelos
+
+Autor: Eduardo Dias dos Santos
+Descrição: Treinamento individualizado para cada arquitetura CNN
+Permite customização específica por modelo (VGG16, ResNet50, DenseNet121, EfficientNetB0)
+Uso: python train_models_modular.py --model <nome_modelo>
 """
 
 import argparse
