@@ -2,7 +2,7 @@
 
 ## 🎯 Sobre o Projeto
 
-Este Trabalho de Conclusão de Curso (TCC) apresenta uma investigação aplicada sobre o uso de técnicas de visão computacional na medicina, com foco na classificação de radiografias de tórax para detecção de pneumonia. O projeto realiza um comparativo rigoroso entre quatro arquiteturas de redes neurais convolucionais: **ResNet50**, **EfficientNetB0**, **DenseNet121** e **VGG16**.
+Este Trabalho de Conclusão de Curso (TCC) apresenta uma investigação aplicada sobre o uso de técnicas de visão computacional na medicina, com foco na classificação de radiografias de tórax para detecção de pneumonia. O projeto realiza um comparativo rigoroso entre quatro arquiteturas de redes neurais convolucionais: **ResNet50 (Residual Network)**, **EfficientNetB0 (Efficient Network)**, **DenseNet121 (Densely Connected Network)** e **VGG16 (Visual Geometry Group)**.
 
 ## 🏆 Principais Resultados
 
@@ -185,7 +185,7 @@ Este projeto está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICE
 
 **Eduardo Dias**
 - GitHub: [@edsrj](https://github.com/edsrj)
-- LinkedIn: [Eduardo Dias](https://linkedin.com/in/edsrj)
+- LinkedIn: [Eduardo Dias](https://www.linkedin.com/in/eduardodiassantos/)
 
 ## 🤝 Contribuições
 

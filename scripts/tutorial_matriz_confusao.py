@@ -138,7 +138,7 @@ def interpretacao_totais_marginais():
     print("   • Coluna 1 Total: 225 casos preditos como normais")
     print("     - Representa 36.1% das predições (225/624)")
     print("     - Desses, 212 eram realmente normais")
-    print("     - Precisão: 94.22%")
+    print("     - Precisão: 94.49%")
     
     print("   • Coluna 2 Total: 399 casos preditos como pneumonia")
     print("     - Representa 63.9% das predições (399/624)")

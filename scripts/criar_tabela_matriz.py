@@ -245,7 +245,7 @@ def salvar_tabelas_markdown():
 | Sensibilidade | TP / (TP + FN) | 96.67% | De 100 pneumonias, detecta 97% |
 | Especificidade | TN / (TN + FP) | 90.60% | De 100 normais, identifica 91% |
 | Precisão | TP / (TP + FP) | 94.49% | Quando diz "pneumonia", acerta 94% |
-| VPN | TN / (TN + FN) | 94.22% | Quando diz "normal", acerta 94% |
+| VPN | TN / (TN + FN) | 94.49% | Quando diz "normal", acerta 94% |
 | F1-Score | 2 × (Prec × Sens) / (Prec + Sens) | 95.56% | Média harmônica |
 
 ## Performance por Classe

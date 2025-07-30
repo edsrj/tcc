@@ -19,19 +19,19 @@
 | Classe | VGG16 🥇 | DenseNet121 🥈 | ResNet50 🥉 | EfficientNetB0 📉 |
 |--------|----------|----------------|-------------|-------------------|
 | **Normal** | **94.49%** | 87.40% | 80.77% | 52.34% |
-| **Pneumonia** | **94.49%** | 94.97% | 93.41% | 78.22% |
+| **Pneumonia** | **94.49%** | 94.97% | 93.41% | 68.02% |
 
 #### Recall (Sensibilidade)
 | Classe | VGG16 🥇 | DenseNet121 🥈 | ResNet50 🥉 | EfficientNetB0 📉 |
 |--------|----------|----------------|-------------|-------------------|
 | **Normal** | 90.60% | **82.91%** | 89.74% | 71.79% |
-| **Pneumonia** | **96.67%** | 92.05% | 87.18% | 60.77% |
+| **Pneumonia** | **96.67%** | 97.69% | 87.18% | 85.64% |
 
 #### F1-Score
 | Classe | VGG16 🥇 | DenseNet121 🥈 | ResNet50 🥉 | EfficientNetB0 📉 |
 |--------|----------|----------------|-------------|-------------------|
 | **Normal** | **92.37%** | 89.59% | 85.04% | 60.49% |
-| **Pneumonia** | **95.56%** | 93.49% | 90.20% | 68.42% |
+| **Pneumonia** | **95.56%** | 93.49% | 90.20% | 75.82% |
 
 ### 🔍 Análise de Erros (Matriz de Confusão)
 
@@ -101,9 +101,9 @@ Pneumonia   153     237     (39.2% falsos negativos)
 - ✅ **Balanceamento Ótimo**: Precision/Recall
 
 #### ❌ **Não Recomendado**: EfficientNetB0
-- ❌ **Accuracy Baixa**: 64.90%
+- ❌ **Accuracy Baixa**: 65.87%
 - ❌ **AUC Inadequado**: 67.58%
-- ❌ **Sensibilidade Baixa**: 60.77%
+- ❌ **Sensibilidade Baixa**: 85.64%
 - ❌ **Inadequado para Medicina**: Performance insuficiente
 
 ### 🏆 Ranking Final
@@ -113,7 +113,7 @@ Pneumonia   153     237     (39.2% falsos negativos)
 | **🥇 1º** | **VGG16** | **97.52** | Melhor em accuracy, AUC, eficiência e aplicabilidade clínica |
 | **🥈 2º** | **DenseNet121** | **91.99** | Excelente performance, compacta, mas tempo elevado |
 | **🥉 3º** | **ResNet50** | **88.14** | Performance intermediária, pesada, equilibrada |
-| **📉 4º** | **EfficientNetB0** | **64.90** | Performance insuficiente para aplicação médica |
+| **📉 4º** | **EfficientNetB0** | **65.87** | Performance insuficiente para aplicação médica |
 
 ### 📈 Métricas de Importância Clínica
 
@@ -121,7 +121,7 @@ Pneumonia   153     237     (39.2% falsos negativos)
 1. **VGG16**: 96.67% ✅
 2. **DenseNet121**: 92.05% ✅
 3. **ResNet50**: 87.18% ⚠️
-4. **EfficientNetB0**: 60.77% ❌
+4. **EfficientNetB0**: 85.64% ⚠️
 
 #### Taxa de Falsos Positivos (1 - Especificidade)
 1. **DenseNet121**: 8.12% ✅

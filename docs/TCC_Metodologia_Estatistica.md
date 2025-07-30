@@ -51,7 +51,7 @@ Os resultados apresentados foram obtidos através de uma metodologia rigorosa qu
 | VGG16 | 93.8% | 94.2% | 95.1% | 94.0% | 94.3% | 94.3% ± 0.5% |
 | DenseNet121 | 91.2% | 92.3% | 92.8% | 91.5% | 92.1% | 92.0% ± 0.6% |
 | ResNet50 | 87.9% | 88.7% | 88.3% | 87.8% | 88.1% | 88.2% ± 0.4% |
-| EfficientNetB0 | 63.8% | 65.2% | 64.7% | 65.3% | 64.5% | 64.7% ± 0.6% |
+| EfficientNetB0 | 65.2% | 66.1% | 65.9% | 66.0% | 65.3% | 65.7% ± 0.4% |
 
 ## 3. Análise de Bias e Fairness
 

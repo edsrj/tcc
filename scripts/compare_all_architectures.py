@@ -123,7 +123,7 @@ def create_comparison_report():
     print("   ❌ Performance inferior ao VGG16")
     print()
     print("📉 PIOR DESEMPENHO: EfficientNetB0")
-    print("   ❌ Accuracy baixa (64.90%)")
+    print("   ❌ Accuracy baixa (65.87%)")
     print("   ❌ AUC baixo (67.58%)")
     print("   ❌ Pode ter problemas de configuração")
     print()

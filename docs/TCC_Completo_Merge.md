@@ -24,7 +24,7 @@
 
 Este trabalho propõe uma investigação aplicada sobre o uso de técnicas de visão computacional na medicina, com foco na classificação de radiografias de tórax para detecção de pneumonia. A motivação do projeto surge da atuação profissional na Afya, grupo que une educação médica e healthtechs, onde investimos em soluções baseadas em inteligência artificial para apoiar a prática clínica. 
 
-Neste Trabalho de Conclusão de Curso, realizei um comparativo rigoroso entre quatro arquiteturas de redes neurais convolucionais: **ResNet50**, **EfficientNetB0**, **DenseNet121** e **VGG16**, avaliando seu desempenho na tarefa de classificação binária (normal vs. pneumonia). Utilizei um subconjunto balanceado da base ChestX-ray14 (8.374 imagens), apliquei técnicas de transfer learning e fine-tuning em duas fases, e analisei as saídas com métricas padronizadas e validação estatística.
+Neste Trabalho de Conclusão de Curso, foi realizado um comparativo rigoroso entre quatro arquiteturas de redes neurais convolucionais: **ResNet50 (Residual Network)**, **EfficientNetB0 (Efficient Network)**, **DenseNet121 (Densely Connected Network)** e **VGG16 (Visual Geometry Group)**, avaliando seu desempenho na tarefa de classificação binária (normal vs. pneumonia). Utilizei um subconjunto balanceado da base ChestX-ray14 (8.374 imagens), apliquei técnicas de transfer learning e fine-tuning em duas fases, e analisei as saídas com métricas padronizadas e validação estatística.
 
 Os resultados revelaram o **VGG16** como a arquitetura de melhor desempenho em acurácia (94.39%) e AUC (97.52%), com excelente eficiência computacional (35.7 minutos de treinamento). A análise incluiu otimização de thresholds, mapas de interpretabilidade Grad-CAM, e avaliação sob critérios clínicos específicos. O estudo demonstra que arquiteturas mais simples podem superar modelos complexos em domínios específicos, com implicações importantes para aplicações clínicas práticas.
 
@@ -73,13 +73,13 @@ O desenvolvimento de sistemas de auxílio ao diagnóstico baseados em IA pode:
 
 ### 3.2 Arquiteturas Relevantes
 
-**ResNet (2015):** Introduziu conexões residuais, resolvendo o problema do vanishing gradient e permitindo redes muito profundas. Amplamente usado em aplicações médicas.
+**ResNet – Residual Network (2015):** Responsável por introduzir conexões residuais (skip connections), solucionando o problema do vanishing gradient e possibilitando o treinamento de redes muito profundas. É amplamente utilizada em aplicações médicas.
 
-**DenseNet (2017):** Propôs conexões densas entre camadas, melhorando o fluxo de informação e reduzindo parâmetros. Mostrou excelente performance em imagens médicas.
+**DenseNet - Densely Connected Network (2017):** Apresentou conexões densas entre camadas consecutivas, promovendo maior reutilização de características e redução no número de parâmetros. Demonstrou excelente desempenho em tarefas de classificação de imagens médicas.
 
-**EfficientNet (2019):** Otimizou scaling de redes usando compound scaling, balanceando profundidade, largura e resolução. Promete eficiência computacional superior.
+**EfficientNet - Efficient Network (2019):** Introduziu a técnica de compound scaling para balancear profundidade, largura e resolução da rede de forma otimizada, proporcionando ganhos significativos em eficiência computacional.
 
-**VGG (2014):** Arquitetura clássica com blocos convolucionais simples, conhecida por sua interpretabilidade e robustez, ainda relevante em aplicações específicas.
+**VGG - Visual Geometry Group (2014):** Conhecida por sua estrutura simples baseada em blocos convolucionais sequenciais. Apesar de mais antiga, continua relevante em contextos que exigem interpretabilidade e robustez.
 
 ### 3.3 Interpretabilidade em IA Médica
 
