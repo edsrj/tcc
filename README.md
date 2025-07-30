@@ -149,7 +149,7 @@ A documentação completa está disponível em:
 - Validação estatística rigorosa com intervalos de confiança
 - Análise de eficiência computacional para aplicações práticas
 
-###  Metodológicas
+### Metodológicas
 - Protocolo de treinamento padronizado em duas fases
 - Metodologia para resolução de instabilidade de treinamento
 - Técnicas de interpretabilidade para IA médica
