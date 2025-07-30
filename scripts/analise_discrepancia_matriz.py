@@ -124,7 +124,7 @@ def analisar_discrepancia():
     print(f"\n🤔 HIPÓTESES:")
     print(f"   1. 📊 MODELO DIFERENTE:")
     print(f"      • Matriz 1: VGG16 (94.39% accuracy)")
-    print(f"      • Matriz 2: Possivelmente EfficientNetB0 (64.90% accuracy)")
+    print(f"      • Matriz 2: Possivelmente EfficientNetB0 (65.87% accuracy)")
     print(f"   ")
     print(f"   2. 🔄 THRESHOLD DIFERENTE:")
     print(f"      • Matriz 1: Threshold otimizado (0.938 para VGG16)")

@@ -51,7 +51,7 @@
 1. 🥇 **VGG16**: 94.39% accuracy, 97.52% AUC
 2. 🥈 **DenseNet121**: 91.99% accuracy, 96.64% AUC  
 3. 🥉 **ResNet50**: 88.14% accuracy, 94.50% AUC
-4. 📉 **EfficientNetB0**: 64.90% accuracy, 67.58% AUC
+4. 📉 **EfficientNetB0**: 65.87% accuracy, 67.58% AUC
 
 ## 📊 Arquivos de Dados e Gráficos
 
