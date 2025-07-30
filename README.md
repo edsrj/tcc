@@ -106,7 +106,7 @@ python scripts/tutorial_matriz_confusao.py
 python scripts/analise_discrepancia_matriz.py
 ```
 
-## 📖 Documentação Completa
+## Documentação Completa
 
 A documentação completa está disponível em:
 - **[Documento Principal](docs/TCC_Completo_Merge.md)** - TCC completo com metodologia e resultados
@@ -149,7 +149,7 @@ A documentação completa está disponível em:
 - Validação estatística rigorosa com intervalos de confiança
 - Análise de eficiência computacional para aplicações práticas
 
-### 📚 Metodológicas
+###  Metodológicas
 - Protocolo de treinamento padronizado em duas fases
 - Metodologia para resolução de instabilidade de treinamento
 - Técnicas de interpretabilidade para IA médica
@@ -166,12 +166,12 @@ A documentação completa está disponível em:
 - **Hospitais:** Sistemas de segunda opinião
 - **Telemedicina:** Análise remota de radiografias
 
-### 🌍 Impacto Social
+### Impacto Social
 - Apoio a profissionais em regiões carentes
 - Padronização de critérios diagnósticos
 - Democratização do acesso a diagnóstico especializado
 
-## 📚 Citação
+## Citação
 
 ```bibtex
 @mastersthesis{dias2025pneumonia,
@@ -187,7 +187,7 @@ A documentação completa está disponível em:
 
 Este projeto está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICENSE) para detalhes.
 
-## 👨‍💻 Autor
+## Autor
 
 **Eduardo Dias**
 - GitHub: [@edsrj](https://github.com/edsrj)
@@ -197,7 +197,7 @@ Este projeto está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICE
 
 Contribuições são bem-vindas! Por favor, leia as diretrizes de contribuição e abra uma issue ou pull request.
 
-## 📞 Contato
+## Contato
 
 Para dúvidas sobre o projeto, metodologia ou resultados, entre em contato através do GitHub ou LinkedIn.
 
