@@ -205,4 +205,7 @@ Para dúvidas sobre o projeto, metodologia ou resultados, entre em contato atrav
 
 **"A simplicidade pode ser virtude em aplicações médicas, onde robustez, interpretabilidade e eficiência são frequentemente mais importantes que sofisticação técnica."**
 
-*Este trabalho demonstra que a escolha arquitetural deve ser orientada pelo problema específico, não por tendências da literatura geral.* 
+*Este trabalho demonstra que a escolha arquitetural deve ser orientada pelo problema específico, não por tendências da literatura geral.*
+
+---
+**Repositório atualizado e organizado para melhor navegação** 
