@@ -1,3 +1,6 @@
+# TCC - Classificação de Pneumonia com CNN
+# Dependências para aplicação web e análise de dados
+
 tensorflow-macos>=2.13.0
 tensorflow-metal>=1.1.0
 numpy>=1.21.0

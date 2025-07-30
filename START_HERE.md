@@ -1,36 +1,25 @@
-# 🚀 Iniciar Aplicação Web - Detector de Pneumonia
+# 🚀 TCC - Classificação de Pneumonia com CNN
 
-## ⚡ Início Rápido
+## Início Rápido
 
-### 1. Executar a Aplicação
-```bash
-python3 run_web_app.py
-```
+Bem-vindo ao projeto de comparação de arquiteturas CNN para classificação de pneumonia em radiografias de tórax!
 
-### 2. Acessar no Navegador
-```
-http://localhost:5000
-```
+### Documentação Principal
+📖 **[README.md](README.md)** - Visão geral completa do projeto
 
-### 3. Como Usar
-1. **Carregar imagem**: Selecione uma radiografia de tórax
-2. **Escolher modelo**: VGG16 (recomendado - 94.39% acurácia)
-3. **Analisar**: Clique em "Analisar Imagem"
-4. **Ver resultados**: Probabilidades e interpretação clínica
+### Documentação Técnica Completa
+📄 **[TCC Completo](docs/TCC_Completo_Merge.md)** - Documento principal com metodologia e resultados  
+📋 **[Anexos Técnicos](docs/TCC_Anexos_Tecnicos.md)** - Detalhes de implementação  
+📊 **[Metodologia Estatística](docs/TCC_Metodologia_Estatistica.md)** - Análises estatísticas rigorosas
 
-## 📊 Modelos Disponíveis
-- **🥇 VGG16**: 94.39% acurácia (melhor)
-- **🥈 DenseNet121**: 91.99% acurácia
-- **🥉 ResNet50**: 88.14% acurácia
-- **EfficientNetB0**: 65.87% acurácia
+### Aplicação Web
+🌐 **[Configuração Web App](WEBAPP_SETUP.md)** - Como executar a aplicação Flask  
+💻 **[Aplicação](app/)** - Sistema web para classificação de radiografias
 
-## ⚠️ Importante
-- **USO EDUCACIONAL**: Não substitui diagnóstico médico
-- **FORMATOS**: JPEG, PNG, TIFF, BMP (máx. 16MB)
-
-## 🔧 Solução de Problemas
-- **Erro de dependências**: `pip3 install -r requirements.txt`
-- **Testes**: `python3 test_web_app.py`
+### Scripts e Análises
+🔬 **[Scripts](scripts/)** - Pipeline de ML e análises estatísticas  
+📈 **[Material Suplementar](MATERIAL_SUPLEMENTAR.md)** - Recursos adicionais
 
 ---
-**Documentação completa**: `WEBAPP_SETUP.md` 
+
+**Projeto organizado para fácil navegação e reprodução científica** 

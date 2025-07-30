@@ -1,8 +1,8 @@
-# 🌐 Aplicação Web - Detector de Pneumonia
+# Aplicação Web - Detector de Pneumonia
 
-## 📋 Resumo
+## Resumo
 
-Transformei seu projeto TCC em uma aplicação web completa e funcional! Agora você pode carregar radiografias de tórax através de uma interface web moderna e obter análises automáticas de pneumonia usando seus modelos treinados.
+Aplicação web completa e funcional baseada no TCC de classificação de pneumonia. Interface moderna para análise de radiografias de tórax com modelos CNN treinados.
 
 ## 🎯 Características da Aplicação
 
