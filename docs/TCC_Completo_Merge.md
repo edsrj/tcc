@@ -338,8 +338,8 @@ Real Normal    183      51      234
 - **AUC:** 67.58% (IC95%: 62.45% - 72.71%)
 - **Sensibilidade:** 85.64%
 - **Especificidade:** 32.91%
-- **Precisão:** 65.71%
-- **F1-Score:** 74.38%
+- **Precisão:** 68.02%
+- **F1-Score:** 75.82%
 - **Threshold Ótimo:** 0.349
 
 **Limitações Identificadas:**
