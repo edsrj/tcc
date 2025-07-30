@@ -75,8 +75,8 @@ TCC/
 │   ├── ResNet50_final.keras
 │   └── EfficientNetB0_final.keras
 ├── results/                        # Resultados detalhados
-├── 🗂️ chest_xray/                  # Dataset organizados
-└── 📋 requirements.txt             # Dependências
+├── chest_xray/                     # Dataset organizados  
+└── requirements.txt                # Dependências
 ```
 
 ## Como Reproduzir
