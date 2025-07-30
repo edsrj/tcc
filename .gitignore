@@ -1,0 +1,116 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+tcc_env/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# TensorFlow/Keras
+*.h5
+*.hdf5
+*checkpoint*
+logs/
+
+# Large files
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Backup files
+*_backup_*
+*backup*
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Model checkpoints (keep final models only)
+*checkpoint*
+*_v[0-9]*.keras
+*_v[0-9]*.h5
+
+# Word temporary files
+~$*
+
+# Large files that exceed GitHub limits
+# ALL model files (too large for GitHub)
+*.keras
+models/*.keras
+models/*.h5
+models/*.pb
+
+# Large visualization files over 500KB
+assets/*.png
+results/*.png
+
+# Temporary uploads (web app test files)
+uploads/
+*.jpeg
+*.jpg 

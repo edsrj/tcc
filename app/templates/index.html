@@ -1,0 +1,528 @@
+{% extends "base.html" %}
+
+{% block title %}Início - Detector de Pneumonia{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <!-- Hero Section -->
+        <div class="card mb-4">
+            <div class="card-header text-center">
+                <h1 class="mb-0">
+                    <i class="fas fa-x-ray me-2"></i>
+                    Detector de Pneumonia por IA
+                </h1>
+                <p class="mb-0 mt-2">
+                    Análise automática de radiografias de tórax utilizando Deep Learning
+                </p>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5><i class="fas fa-upload me-2"></i>Como usar:</h5>
+                        <ol>
+                            <li>Carregue uma radiografia de tórax</li>
+                            <li>Escolha o modelo de análise</li>
+                            <li>Clique em "Analisar Imagem"</li>
+                            <li>Veja os resultados e interpretação</li>
+                        </ol>
+                    </div>
+                    <div class="col-md-6">
+                        <h5><i class="fas fa-info-circle me-2"></i>Formatos aceitos:</h5>
+                        <ul>
+                            <li>JPEG (.jpg, .jpeg)</li>
+                            <li>PNG (.png)</li>
+                            <li>TIFF (.tiff, .tif)</li>
+                            <li>BMP (.bmp)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Section -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-cloud-upload-alt me-2"></i>
+                    Carregar Imagem
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label for="imageInput" class="form-label">
+                        <i class="fas fa-image me-2"></i>Selecione uma radiografia de tórax
+                    </label>
+                    <input type="file" class="form-control" id="imageInput" accept="image/*" required>
+                    <div class="form-text">
+                        Tamanho máximo: 16MB. Formatos: JPEG, PNG, TIFF, BMP
+                    </div>
+                </div>
+                
+                <div class="d-grid">
+                    <button type="button" class="btn btn-primary btn-lg" id="uploadBtn">
+                        <i class="fas fa-upload me-2"></i>Carregar Imagem
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Model Selection -->
+        <div class="card mb-4" id="modelSelection" style="display: none;">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-brain me-2"></i>
+                    Configuração de Análise
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="modelSelect" class="form-label">
+                                <i class="fas fa-cog me-2"></i>Modelo de IA
+                            </label>
+                            <select class="form-select" id="modelSelect">
+                                <option value="VGG16">VGG16 (Recomendado - 94.39% acurácia)</option>
+                                <option value="DenseNet121">DenseNet121 (91.99% acurácia)</option>
+                                <option value="ResNet50">ResNet50 (88.14% acurácia)</option>
+                                <option value="EfficientNetB0">EfficientNetB0 (65.87% acurácia)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-layer-group me-2"></i>Método de Análise
+                            </label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="analysisMethod" 
+                                       id="singleModel" value="single" checked>
+                                <label class="form-check-label" for="singleModel">
+                                    Modelo Individual
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="analysisMethod" 
+                                       id="ensembleModel" value="ensemble">
+                                <label class="form-check-label" for="ensembleModel">
+                                    Ensemble (Múltiplos Modelos)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-grid">
+                    <button type="button" class="btn btn-success btn-lg" id="analyzeBtn">
+                        <i class="fas fa-microscope me-2"></i>Analisar Imagem
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Image Preview -->
+        <div class="card mb-4" id="imagePreview" style="display: none;">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-eye me-2"></i>
+                    Pré-visualização
+                </h4>
+            </div>
+            <div class="card-body text-center">
+                <img id="previewImage" class="image-preview" alt="Imagem carregada">
+                <div class="mt-3">
+                    <small class="text-muted">
+                        <i class="fas fa-info-circle me-1"></i>
+                        Arquivo: <span id="fileName"></span> | 
+                        Tamanho: <span id="fileSize"></span>
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading-spinner">
+            <div class="card">
+                <div class="card-body text-center">
+                    <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                        <span class="visually-hidden">Carregando...</span>
+                    </div>
+                    <h5 class="mt-3">Analisando imagem...</h5>
+                    <p class="text-muted">
+                        <i class="fas fa-brain me-2"></i>
+                        Processando com algoritmos de Deep Learning
+                    </p>
+                    <div class="progress mt-3">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                             role="progressbar" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" style="display: none;">
+            <!-- Single Model Results -->
+            <div class="card result-card" id="singleResult" style="display: none;">
+                <div class="card-header">
+                    <h4 class="mb-0">
+                        <i class="fas fa-chart-line me-2"></i>
+                        Resultado da Análise
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="text-center mb-3">
+                                <div class="display-4 mb-2" id="resultIcon"></div>
+                                <h3 id="resultClass"></h3>
+                                <p class="text-muted" id="resultConfidence"></p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Probabilidades:</h5>
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between">
+                                    <span>Pneumonia:</span>
+                                    <span id="pneumoniaProb"></span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-danger" id="pneumoniaBar"></div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <span>Normal:</span>
+                                    <span id="normalProb"></span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-success" id="normalBar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert" id="clinicalInterpretation"></div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-12">
+                            <h5>Métricas do Modelo:</h5>
+                            <div class="d-flex flex-wrap" id="modelMetrics"></div>
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>
+                                Tempo de processamento: <span id="processingTime"></span>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ensemble Results -->
+            <div class="card result-card" id="ensembleResult" style="display: none;">
+                <div class="card-header">
+                    <h4 class="mb-0">
+                        <i class="fas fa-layer-group me-2"></i>
+                        Resultado Ensemble
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="text-center mb-3">
+                                <div class="display-4 mb-2" id="ensembleIcon"></div>
+                                <h3 id="ensembleClass"></h3>
+                                <p class="text-muted" id="ensembleConfidence"></p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Probabilidades Ensemble:</h5>
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between">
+                                    <span>Pneumonia:</span>
+                                    <span id="ensemblePneumoniaProb"></span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-danger" id="ensemblePneumoniaBar"></div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <span>Normal:</span>
+                                    <span id="ensembleNormalProb"></span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-success" id="ensembleNormalBar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert" id="ensembleClinicalInterpretation"></div>
+                    
+                    <div class="mt-3">
+                        <h5>Análise Individual por Modelo:</h5>
+                        <div id="individualResults"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let uploadedFile = null;
+
+document.addEventListener('DOMContentLoaded', function() {
+    const imageInput = document.getElementById('imageInput');
+    const uploadBtn = document.getElementById('uploadBtn');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const modelSelection = document.getElementById('modelSelection');
+    const imagePreview = document.getElementById('imagePreview');
+    const resultsSection = document.getElementById('resultsSection');
+    
+    // Upload button click
+    uploadBtn.addEventListener('click', function() {
+        const file = imageInput.files[0];
+        if (!file) {
+            AppUtils.showAlert('Por favor, selecione uma imagem primeiro.', 'warning');
+            return;
+        }
+        
+        // Show loading
+        AppUtils.showLoading(true);
+        
+        // Create FormData
+        const formData = new FormData();
+        formData.append('file', file);
+        
+        // Upload file
+        fetch('/upload', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            AppUtils.showLoading(false);
+            
+            if (data.success) {
+                uploadedFile = data.filename;
+                showImagePreview(file, data);
+                modelSelection.style.display = 'block';
+                AppUtils.showAlert('Imagem carregada com sucesso!', 'success');
+            } else {
+                AppUtils.showAlert(data.error || 'Erro ao carregar imagem', 'danger');
+            }
+        })
+        .catch(error => {
+            AppUtils.showLoading(false);
+            AppUtils.showAlert('Erro de conexão: ' + error.message, 'danger');
+        });
+    });
+    
+    // Analyze button click
+    analyzeBtn.addEventListener('click', function() {
+        if (!uploadedFile) {
+            AppUtils.showAlert('Por favor, carregue uma imagem primeiro.', 'warning');
+            return;
+        }
+        
+        const selectedModel = document.getElementById('modelSelect').value;
+        const analysisMethod = document.querySelector('input[name="analysisMethod"]:checked').value;
+        const useEnsemble = analysisMethod === 'ensemble';
+        
+        // Show loading
+        AppUtils.showLoading(true);
+        resultsSection.style.display = 'none';
+        
+        // Make prediction
+        fetch('/predict', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                filename: uploadedFile,
+                model: selectedModel,
+                ensemble: useEnsemble
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            AppUtils.showLoading(false);
+            
+            if (data.success) {
+                showResults(data, useEnsemble);
+                AppUtils.showAlert('Análise concluída com sucesso!', 'success');
+            } else {
+                AppUtils.showAlert(data.error || 'Erro na análise', 'danger');
+            }
+        })
+        .catch(error => {
+            AppUtils.showLoading(false);
+            AppUtils.showAlert('Erro de conexão: ' + error.message, 'danger');
+        });
+    });
+    
+    function showImagePreview(file, uploadData) {
+        const previewImage = document.getElementById('previewImage');
+        const fileName = document.getElementById('fileName');
+        const fileSize = document.getElementById('fileSize');
+        
+        // Create image preview URL
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            previewImage.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+        
+        // Update file info
+        fileName.textContent = uploadData.original_filename;
+        fileSize.textContent = uploadData.file_size_mb + ' MB';
+        
+        // Show preview
+        imagePreview.style.display = 'block';
+    }
+    
+    function showResults(data, isEnsemble) {
+        resultsSection.style.display = 'block';
+        
+        if (isEnsemble) {
+            showEnsembleResults(data);
+        } else {
+            showSingleResults(data);
+        }
+    }
+    
+    function showSingleResults(data) {
+        const singleResult = document.getElementById('singleResult');
+        const ensembleResult = document.getElementById('ensembleResult');
+        
+        singleResult.style.display = 'block';
+        ensembleResult.style.display = 'none';
+        
+        // Result icon and class
+        const resultIcon = document.getElementById('resultIcon');
+        const resultClass = document.getElementById('resultClass');
+        const resultConfidence = document.getElementById('resultConfidence');
+        
+        if (data.predicted_class === 'PNEUMONIA') {
+            resultIcon.innerHTML = '<i class="fas fa-exclamation-triangle text-danger"></i>';
+            resultClass.textContent = 'PNEUMONIA DETECTADA';
+            resultClass.className = 'text-danger';
+        } else {
+            resultIcon.innerHTML = '<i class="fas fa-check-circle text-success"></i>';
+            resultClass.textContent = 'NORMAL';
+            resultClass.className = 'text-success';
+        }
+        
+        resultConfidence.textContent = `Confiança: ${data.confidence}%`;
+        
+        // Probabilities
+        document.getElementById('pneumoniaProb').textContent = `${data.probabilities.pneumonia}%`;
+        document.getElementById('normalProb').textContent = `${data.probabilities.normal}%`;
+        
+        document.getElementById('pneumoniaBar').style.width = `${data.probabilities.pneumonia}%`;
+        document.getElementById('normalBar').style.width = `${data.probabilities.normal}%`;
+        
+        // Clinical interpretation
+        const clinicalDiv = document.getElementById('clinicalInterpretation');
+        clinicalDiv.textContent = data.clinical_interpretation;
+        clinicalDiv.className = getAlertClass(data.clinical_interpretation);
+        
+        // Model metrics
+        const metricsDiv = document.getElementById('modelMetrics');
+        metricsDiv.innerHTML = '';
+        
+        const metrics = data.metrics;
+        metricsDiv.innerHTML = `
+            <span class="metric-badge normal-high">Acurácia: ${metrics.accuracy}%</span>
+            <span class="metric-badge normal-medium">Sensibilidade: ${metrics.sensitivity}%</span>
+            <span class="metric-badge normal-medium">Especificidade: ${metrics.specificity}%</span>
+            <span class="metric-badge normal-high">Precisão: ${metrics.precision}%</span>
+            <span class="metric-badge normal-high">AUC: ${metrics.auc}%</span>
+        `;
+        
+        // Processing time
+        document.getElementById('processingTime').textContent = `${data.processing_time}s`;
+    }
+    
+    function showEnsembleResults(data) {
+        const singleResult = document.getElementById('singleResult');
+        const ensembleResult = document.getElementById('ensembleResult');
+        
+        singleResult.style.display = 'none';
+        ensembleResult.style.display = 'block';
+        
+        const ensemble = data.ensemble_result;
+        
+        // Ensemble result icon and class
+        const ensembleIcon = document.getElementById('ensembleIcon');
+        const ensembleClass = document.getElementById('ensembleClass');
+        const ensembleConfidence = document.getElementById('ensembleConfidence');
+        
+        if (ensemble.predicted_class === 'PNEUMONIA') {
+            ensembleIcon.innerHTML = '<i class="fas fa-exclamation-triangle text-danger"></i>';
+            ensembleClass.textContent = 'PNEUMONIA DETECTADA';
+            ensembleClass.className = 'text-danger';
+        } else {
+            ensembleIcon.innerHTML = '<i class="fas fa-check-circle text-success"></i>';
+            ensembleClass.textContent = 'NORMAL';
+            ensembleClass.className = 'text-success';
+        }
+        
+        ensembleConfidence.textContent = `Confiança Ensemble: ${ensemble.confidence}%`;
+        
+        // Ensemble probabilities
+        document.getElementById('ensemblePneumoniaProb').textContent = `${ensemble.probabilities.pneumonia}%`;
+        document.getElementById('ensembleNormalProb').textContent = `${ensemble.probabilities.normal}%`;
+        
+        document.getElementById('ensemblePneumoniaBar').style.width = `${ensemble.probabilities.pneumonia}%`;
+        document.getElementById('ensembleNormalBar').style.width = `${ensemble.probabilities.normal}%`;
+        
+        // Ensemble clinical interpretation
+        const ensembleClinicalDiv = document.getElementById('ensembleClinicalInterpretation');
+        ensembleClinicalDiv.textContent = data.clinical_interpretation;
+        ensembleClinicalDiv.className = getAlertClass(data.clinical_interpretation);
+        
+        // Individual results
+        const individualDiv = document.getElementById('individualResults');
+        individualDiv.innerHTML = '';
+        
+        data.individual_results.forEach((result, index) => {
+            const resultCard = document.createElement('div');
+            resultCard.className = 'card mb-2';
+            resultCard.innerHTML = `
+                <div class="card-body">
+                    <h6 class="card-title">${result.model}</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <small class="text-muted">Predição: </small>
+                            <span class="fw-bold ${result.predicted_class === 'PNEUMONIA' ? 'text-danger' : 'text-success'}">
+                                ${result.predicted_class}
+                            </span>
+                            <small class="text-muted"> (${result.confidence}%)</small>
+                        </div>
+                        <div class="col-md-6">
+                            <small class="text-muted">Pneumonia: ${result.probabilities.pneumonia}% | Normal: ${result.probabilities.normal}%</small>
+                        </div>
+                    </div>
+                </div>
+            `;
+            individualDiv.appendChild(resultCard);
+        });
+    }
+    
+    function getAlertClass(interpretation) {
+        if (interpretation.includes('ALTO RISCO')) return 'alert alert-danger';
+        if (interpretation.includes('RISCO MODERADO')) return 'alert alert-warning';
+        if (interpretation.includes('RISCO BAIXO')) return 'alert alert-info';
+        if (interpretation.includes('BAIXO RISCO')) return 'alert alert-success';
+        if (interpretation.includes('NORMAL')) return 'alert alert-success';
+        return 'alert alert-info';
+    }
+});
+</script>
+{% endblock %} 

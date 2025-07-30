@@ -1,0 +1,9 @@
+tensorflow-macos>=2.13.0
+tensorflow-metal>=1.1.0
+numpy>=1.21.0
+matplotlib>=3.5.0
+pillow>=9.0.0
+scikit-learn>=1.0.0 
+flask>=2.3.0
+werkzeug>=2.3.0
+opencv-python>=4.7.0 

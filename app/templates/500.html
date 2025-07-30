@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Erro interno - Detector de Pneumonia{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body text-center">
+                <div class="display-1 mb-4">
+                    <i class="fas fa-exclamation-triangle text-danger"></i>
+                </div>
+                <h1 class="display-4">500</h1>
+                <p class="lead">Erro interno do servidor</p>
+                <p class="text-muted">
+                    Ocorreu um erro interno no servidor. Tente novamente em alguns minutos.
+                </p>
+                <a href="{{ url_for('index') }}" class="btn btn-primary">
+                    <i class="fas fa-home me-2"></i>
+                    Voltar ao início
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

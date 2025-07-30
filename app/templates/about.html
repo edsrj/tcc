@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+
+{% block title %}Sobre - Detector de Pneumonia{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        <!-- Project Overview -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h2 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Sobre o Projeto
+                </h2>
+            </div>
+            <div class="card-body">
+                <p class="lead">
+                    Este sistema representa a implementação prática do Trabalho de Conclusão de Curso (TCC) 
+                    focado na detecção automática de pneumonia em radiografias de tórax utilizando técnicas 
+                    avançadas de Deep Learning.
+                </p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <h4><i class="fas fa-target me-2"></i>Objetivo</h4>
+                        <p>
+                            Desenvolver uma ferramenta de apoio diagnóstico que utilize redes neurais 
+                            convolucionais para identificar sinais de pneumonia em exames de raios-X, 
+                            auxiliando profissionais de saúde no diagnóstico precoce e preciso.
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <h4><i class="fas fa-microscope me-2"></i>Metodologia</h4>
+                        <p>
+                            Implementação e comparação de 4 arquiteturas CNN diferentes (VGG16, DenseNet121, 
+                            ResNet50, EfficientNetB0) treinadas em um dataset balanceado de 8.374 imagens 
+                            de radiografias de tórax.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Model Performance -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="mb-0">
+                    <i class="fas fa-chart-bar me-2"></i>
+                    Desempenho dos Modelos
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-success">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">🥇 VGG16 - Vencedor</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0">
+                                    <li><strong>Acurácia:</strong> 94.39%</li>
+                                    <li><strong>Sensibilidade:</strong> 96.67%</li>
+                                    <li><strong>Especificidade:</strong> 90.60%</li>
+                                    <li><strong>Precisão:</strong> 94.49%</li>
+                                    <li><strong>AUC:</strong> 97.52%</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-info">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">🥈 DenseNet121</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0">
+                                    <li><strong>Acurácia:</strong> 91.99%</li>
+                                    <li><strong>Sensibilidade:</strong> 93.33%</li>
+                                    <li><strong>Especificidade:</strong> 89.74%</li>
+                                    <li><strong>Precisão:</strong> 93.83%</li>
+                                    <li><strong>AUC:</strong> 96.48%</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-warning">
+                            <div class="card-header bg-warning text-white">
+                                <h5 class="mb-0">🥉 ResNet50</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0">
+                                    <li><strong>Acurácia:</strong> 88.14%</li>
+                                    <li><strong>Sensibilidade:</strong> 91.28%</li>
+                                    <li><strong>Especificidade:</strong> 83.33%</li>
+                                    <li><strong>Precisão:</strong> 89.66%</li>
+                                    <li><strong>AUC:</strong> 93.85%</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-secondary">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">4️⃣ EfficientNetB0</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0">
+                                    <li><strong>Acurácia:</strong> 65.87%</li>
+                                    <li><strong>Sensibilidade:</strong> 85.64%</li>
+                                    <li><strong>Especificidade:</strong> 32.91%</li>
+                                    <li><strong>Precisão:</strong> 68.04%</li>
+                                    <li><strong>AUC:</strong> 69.23%</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dataset Information -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="mb-0">
+                    <i class="fas fa-database me-2"></i>
+                    Dataset e Metodologia
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Composição do Dataset</h5>
+                        <ul>
+                            <li><strong>Total de imagens:</strong> 8.374</li>
+                            <li><strong>Treino:</strong> 4.187 imagens (Normal) + 4.187 imagens (Pneumonia)</li>
+                            <li><strong>Validação:</strong> 8 imagens (Normal) + 8 imagens (Pneumonia)</li>
+                            <li><strong>Teste:</strong> 234 imagens (Normal) + 390 imagens (Pneumonia)</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Técnicas Aplicadas</h5>
+                        <ul>
+                            <li><strong>Balanceamento:</strong> Oversampling manual</li>
+                            <li><strong>Augmentação:</strong> Rotação, zoom, brilho</li>
+                            <li><strong>Transfer Learning:</strong> Modelos pré-treinados no ImageNet</li>
+                            <li><strong>Fine-tuning:</strong> Treinamento em duas fases</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Details -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="mb-0">
+                    <i class="fas fa-code me-2"></i>
+                    Detalhes Técnicos
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Tecnologias Utilizadas</h5>
+                        <ul>
+                            <li><strong>Backend:</strong> Python, Flask</li>
+                            <li><strong>Deep Learning:</strong> TensorFlow 2.x, Keras</li>
+                            <li><strong>Frontend:</strong> HTML5, Bootstrap 5, JavaScript</li>
+                            <li><strong>Processamento:</strong> OpenCV, PIL, NumPy</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Arquitetura do Sistema</h5>
+                        <ul>
+                            <li><strong>Interface Web:</strong> Upload e análise de imagens</li>
+                            <li><strong>API REST:</strong> Endpoints para predição</li>
+                            <li><strong>Modelos CNN:</strong> Carregamento dinâmico</li>
+                            <li><strong>Ensemble:</strong> Combinação de múltiplos modelos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clinical Disclaimer -->
+        <div class="card mb-4">
+            <div class="card-header bg-warning">
+                <h3 class="mb-0">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Aviso Médico Importante
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <h5><i class="fas fa-stethoscope me-2"></i>Uso Educacional e de Pesquisa</h5>
+                    <p class="mb-2">
+                        Este sistema foi desenvolvido exclusivamente para fins educacionais e de pesquisa acadêmica. 
+                        <strong>NÃO deve ser utilizado como substituto do diagnóstico médico profissional.</strong>
+                    </p>
+                    <ul class="mb-2">
+                        <li>Os resultados são baseados em algoritmos de IA e podem apresentar falsos positivos/negativos</li>
+                        <li>A interpretação de exames médicos requer expertise clínica especializada</li>
+                        <li>Sempre consulte um médico radiologista para diagnóstico definitivo</li>
+                        <li>Este sistema não substitui o julgamento clínico profissional</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Future Work -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="mb-0">
+                    <i class="fas fa-rocket me-2"></i>
+                    Trabalhos Futuros
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Melhorias Técnicas</h5>
+                        <ul>
+                            <li>Implementação de modelos mais recentes (Vision Transformers)</li>
+                            <li>Otimização para deployments em produção</li>
+                            <li>Análise de regiões de interesse (Grad-CAM)</li>
+                            <li>Validação com datasets externos</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Expansão Clínica</h5>
+                        <ul>
+                            <li>Detecção de outras patologias pulmonares</li>
+                            <li>Integração com sistemas hospitalares</li>
+                            <li>Validação clínica com radiologistas</li>
+                            <li>Análise de diferentes tipos de pneumonia</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Credits -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0">
+                    <i class="fas fa-heart me-2"></i>
+                    Créditos e Reconhecimentos
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Dataset</h5>
+                        <p>
+                            <strong>Chest X-Ray Images (Pneumonia)</strong><br>
+                            Kermany, Daniel; Zhang, Kang; Goldbaum, Michael (2018)<br>
+                            <em>Mendeley Data</em>
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Frameworks e Bibliotecas</h5>
+                        <ul>
+                            <li>TensorFlow Team - Google</li>
+                            <li>Flask - Pallets Projects</li>
+                            <li>Bootstrap - Twitter</li>
+                            <li>OpenCV - Intel Corporation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 
