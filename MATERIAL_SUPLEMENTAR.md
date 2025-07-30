@@ -1,5 +1,7 @@
-# MATERIAL SUPLEMENTAR - TCC
+# Material Suplementar - TCC
 ## Comparativo de Arquiteturas CNN para Classificação de Pneumonia
+
+Este documento descreve todos os materiais suplementares disponíveis para o projeto.
 
 ---
 

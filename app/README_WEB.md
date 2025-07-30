@@ -1,6 +1,6 @@
-# 🌐 Detector de Pneumonia - Aplicação Web
+# Detector de Pneumonia - Aplicação Web
 
-Interface web para análise automática de radiografias de tórax utilizando Deep Learning.
+Interface web para análise automática de radiografias de tórax utilizando Deep Learning baseada no TCC de comparação de arquiteturas CNN.
 
 ## 🚀 Como Executar
 
