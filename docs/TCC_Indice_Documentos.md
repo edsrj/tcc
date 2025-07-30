@@ -1,6 +1,8 @@
-# ÍNDICE DOS DOCUMENTOS GERADOS PARA O TCC
+# Índice dos Documentos - TCC
 
-## 📋 Documentos Principais
+## Documentos Principais
+
+Este índice organiza toda a documentação técnica produzida para o TCC de Classificação de Pneumonia com CNN.
 
 ### 1. **TCC_Consolidado_Resultados.md** (Documento Principal)
 **Arquivo**: `TCC_Consolidado_Resultados.md`  

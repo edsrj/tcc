@@ -1,6 +1,8 @@
 
 # Matriz de Confusão Detalhada - VGG16
 
+Análise detalhada da matriz de confusão para o modelo VGG16, que obteve a melhor performance no TCC.
+
 ## Tabela Principal
 
 | Classe Real | Predito Normal | Predito Pneumonia | Total |

@@ -1,8 +1,10 @@
-# TABELA RESUMO CONSOLIDADA - ARQUITETURAS CNN PARA PNEUMONIA
+# Tabela Resumo - Arquiteturas CNN para Pneumonia
 
 ## Resultados Comparativos das 4 Arquiteturas
 
-### 📊 Tabela Principal de Resultados
+Este documento consolida todos os resultados obtidos no TCC de comparação de arquiteturas CNN.
+
+### Tabela Principal de Resultados
 
 | Métrica | VGG16 🥇 | DenseNet121 🥈 | ResNet50 🥉 | EfficientNetB0 📉 |
 |---------|----------|----------------|-------------|-------------------|
