@@ -1,3 +1,6 @@
+# TCC - Classificação de Pneumonia com CNN
+# Arquivos ignorados para versionamento
+
 # Python
 __pycache__/
 *.py[cod]
