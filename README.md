@@ -1,23 +1,29 @@
 # Comparativo de Arquiteturas CNN para Classificação de Pneumonia em Radiografias de Tórax
 
-## 🎯 Sobre o Projeto
+**Autor:** Eduardo Dias dos Santos  
+**Curso:** Pós-graduação em Ciência de Dados e Inteligência Artificial  
+**Orientador:** Flávio Arthur Leal Ferreira  
+**Instituição:** PUCRS  
+**Ano:** 2025
 
-Este Trabalho de Conclusão de Curso (TCC) apresenta uma investigação aplicada sobre o uso de técnicas de visão computacional na medicina, com foco na classificação de radiografias de tórax para detecção de pneumonia. O projeto realiza um comparativo rigoroso entre quatro arquiteturas de redes neurais convolucionais: **ResNet50 (Residual Network)**, **EfficientNetB0 (Efficient Network)**, **DenseNet121 (Densely Connected Network)** e **VGG16 (Visual Geometry Group)**.
+## Sobre o Projeto
 
-## 🏆 Principais Resultados
+Este Trabalho de Conclusão de Curso (TCC) da Pós-graduação em Ciência de Dados e Inteligência Artificial apresenta uma investigação aplicada sobre o uso de técnicas de visão computacional na medicina, com foco na classificação de radiografias de tórax para detecção de pneumonia. O projeto realiza um comparativo rigoroso entre quatro arquiteturas de redes neurais convolucionais: **ResNet50 (Residual Network)**, **EfficientNetB0 (Efficient Network)**, **DenseNet121 (Densely Connected Network)** e **VGG16 (Visual Geometry Group)**.
+
+## Principais Resultados
 
 | Arquitetura | Acurácia | AUC | Tempo (min) | Parâmetros | Eficiência |
 |-------------|----------|-----|-------------|------------|------------|
-| **VGG16** 🥇 | **94.39%** | **97.52%** | **35.7** | 16.8M | **2.64** |
-| DenseNet121 🥈 | 91.99% | 96.64% | 286.2 | 8.3M | 0.32 |
-| ResNet50 🥉 | 88.14% | 94.50% | 73.4 | 24.9M | 1.20 |
-| EfficientNetB0 📉 | 65.87% | 67.58% | 71.9 | 5.3M | 0.92 |
+| **VGG16** | **94.39%** | **97.52%** | **35.7** | 16.8M | **2.64** |
+| DenseNet121 | 91.99% | 96.64% | 286.2 | 8.3M | 0.32 |
+| ResNet50 | 88.14% | 94.50% | 73.4 | 24.9M | 1.20 |
+| EfficientNetB0 | 65.87% | 67.58% | 71.9 | 5.3M | 0.92 |
 
-### 🎉 Descoberta Principal
+### Descoberta Principal
 
 **VGG16** emergiu como a arquitetura superior, demonstrando que **arquiteturas mais simples podem superar modelos complexos** em aplicações médicas específicas, contrariando tendências da literatura recente.
 
-## 📊 Metodologia
+## Metodologia
 
 ### Dataset
 - **Base:** ChestX-ray14 (NIH Clinical Center)
@@ -37,7 +43,7 @@ Este Trabalho de Conclusão de Curso (TCC) apresenta uma investigação aplicada
 - Análise de interpretabilidade com Grad-CAM
 - Validação estatística com intervalos de confiança
 
-## 🔧 Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 - **Deep Learning:** TensorFlow 2.17.0, Keras 3.4.1
 - **Hardware:** MacBook Pro M2 Pro (aceleração Metal)
@@ -45,35 +51,35 @@ Este Trabalho de Conclusão de Curso (TCC) apresenta uma investigação aplicada
 - **Visualização:** Matplotlib, Seaborn
 - **Análise:** NumPy, Pandas, scikit-learn
 
-## 📁 Estrutura do Projeto
+## Estrutura do Projeto
 
 ```
 TCC/
-├── 📋 README.md                    # Este arquivo
-├── 📊 docs/                        # Documentação completa
+├── README.md                       # Este arquivo
+├── docs/                           # Documentação completa
 │   ├── TCC_Completo_Merge.md      # Documento principal
 │   ├── TCC_Anexos_Tecnicos.md     # Anexos técnicos
 │   ├── TCC_Metodologia_Estatistica.md
 │   └── TCC_Tabela_Resumo.md
-├── 🎨 assets/                      # Gráficos e visualizações
+├── assets/                         # Gráficos e visualizações
 │   ├── comparison_architectures.png
 │   ├── TCC_Clinical_Analysis.png
 │   └── matriz_confusao_vgg16.png
-├── 🔬 scripts/                     # Scripts de análise
+├── scripts/                        # Scripts de análise
 │   ├── analise_discrepancia_matriz.py
 │   ├── tutorial_matriz_confusao.py
 │   └── benchmark_performance.py
-├── 🤖 models/                      # Modelos treinados
+├── models/                         # Modelos treinados
 │   ├── VGG16_final.keras
 │   ├── DenseNet121_final.keras
 │   ├── ResNet50_final.keras
 │   └── EfficientNetB0_final.keras
-├── 📈 results/                     # Resultados detalhados
+├── results/                        # Resultados detalhados
 ├── 🗂️ chest_xray/                  # Dataset organizados
 └── 📋 requirements.txt             # Dependências
 ```
 
-## 🚀 Como Reproduzir
+## Como Reproduzir
 
 ### 1. Configuração do Ambiente
 ```bash
@@ -108,24 +114,24 @@ A documentação completa está disponível em:
 - **[Metodologia Estatística](docs/TCC_Metodologia_Estatistica.md)** - Análises estatísticas
 - **[Resumo de Resultados](docs/TCC_Tabela_Resumo.md)** - Tabelas e métricas
 
-## 🔍 Destaques Técnicos
+## Destaques Técnicos
 
-### 💡 Inovação Metodológica
+### Inovação Metodológica
 - **Solução do Class Weight:** Identificação e resolução de instabilidade no treinamento
 - **Oversampling Manual:** Técnica inovadora para balanceamento
 - **Otimização Clínica:** Thresholds otimizados para aplicação médica
 
-### 📊 Análise Aprofundada
+### Análise Aprofundada
 - **Validação Estatística:** Intervalos de confiança e testes de significância
 - **Interpretabilidade:** Mapas Grad-CAM para análise visual
 - **Eficiência Computacional:** Análise de custo-benefício para deployment
 
-### 🏥 Aplicação Clínica
+### Aplicação Clínica
 - **Sensibilidade Alta:** 96.67% para detecção de pneumonia (VGG16)
 - **Especificidade Adequada:** 90.60% para minimizar falsos positivos
 - **Deployment Prático:** Otimizado para uso hospitalar real
 
-## 📊 Visualizações
+## Visualizações
 
 ### Comparação de Arquiteturas
 ![Comparação de Arquiteturas](assets/comparison_architectures.png)
@@ -136,9 +142,9 @@ A documentação completa está disponível em:
 ### Matriz de Confusão - VGG16
 ![Matriz de Confusão](assets/matriz_confusao_vgg16.png)
 
-## 🎓 Contribuições Científicas
+## Contribuições Científicas
 
-### 🔬 Técnicas
+### Técnicas
 - Comparação sistemática de 4 arquiteturas CNN em pneumonia
 - Validação estatística rigorosa com intervalos de confiança
 - Análise de eficiência computacional para aplicações práticas
@@ -148,14 +154,14 @@ A documentação completa está disponível em:
 - Metodologia para resolução de instabilidade de treinamento
 - Técnicas de interpretabilidade para IA médica
 
-### 🏥 Práticas
+### Práticas
 - Evidência para escolha arquitetural em aplicações médicas
 - Demonstração de viabilidade de sistemas de auxílio diagnóstico
 - Recomendações específicas por cenário clínico
 
-## 📈 Impacto e Aplicações
+## Impacto e Aplicações
 
-### 🏥 Cenários de Uso
+### Cenários de Uso
 - **Atenção Primária:** VGG16 como triagem inicial
 - **Hospitais:** Sistemas de segunda opinião
 - **Telemedicina:** Análise remota de radiografias
@@ -177,7 +183,7 @@ A documentação completa está disponível em:
 }
 ```
 
-## 📄 Licença
+## Licença
 
 Este projeto está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICENSE) para detalhes.
 
@@ -187,7 +193,7 @@ Este projeto está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICE
 - GitHub: [@edsrj](https://github.com/edsrj)
 - LinkedIn: [Eduardo Dias](https://www.linkedin.com/in/eduardodiassantos/)
 
-## 🤝 Contribuições
+## Contribuições
 
 Contribuições são bem-vindas! Por favor, leia as diretrizes de contribuição e abra uma issue ou pull request.
 

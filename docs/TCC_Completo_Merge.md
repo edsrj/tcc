@@ -1,9 +1,10 @@
 # TRABALHO DE CONCLUSÃO DE CURSO
 ## Comparativo de Arquiteturas CNN para Classificação de Pneumonia em Radiografias de Tórax
 
-**Autor:** Eduardo Dias  
-**Orientador:** [Nome do Orientador]  
-**Instituição:** [Nome da Instituição]  
+**Autor:** Eduardo Dias dos Santos  
+**Curso:** Pós-graduação em Ciência de Dados e Inteligência Artificial  
+**Orientador:** Flávio Arthur Leal Ferreira  
+**Instituição:** PUCRS  
 **Ano:** 2025
 
 ---
