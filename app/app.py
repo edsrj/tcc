@@ -14,10 +14,11 @@ import json
 import uuid
 
 from model_predictor import PneumoniaPredictor
+import secrets
 
 # Configuração da aplicação
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'tcc-pneumonia-detector-2024'
+app.config['SECRET_KEY'] = secrets.token_hex(32)  # Gera chave aleatória de 256 bits
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max file size
 
 # Configurações de upload

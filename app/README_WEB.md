@@ -138,7 +138,7 @@ Serve arquivos enviados.
 ### Variáveis de Ambiente
 ```python
 # Configuração Flask
-app.config['SECRET_KEY'] = 'tcc-pneumonia-detector-2024'
+app.config['SECRET_KEY'] = secrets.token_hex(32)  # Gera chave aleatória
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB
 
 # Diretórios
