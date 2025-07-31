@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """
-Script para preparar o dataset: reorganizar estrutura e aplicar oversampling
+TCC - Classificação de Pneumonia com CNN
+Script: Preparação do Dataset
+
+Dataset: ChestX-ray14 (NIH Clinical Center) 
+Fonte: https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia
+Autor: Paul Timothy Mooney
+
+Descrição: Reorganizar estrutura e aplicar oversampling para balanceamento
 """
 
 import os

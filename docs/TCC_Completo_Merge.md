@@ -115,7 +115,7 @@ A metodologia foi estruturada em seis etapas principais, seguindo rigor científ
 
 ### 4.2 Dataset e Pré-processamento
 
-**Base de Dados:** ChestX-ray14 (NIH Clinical Center)
+**Base de Dados:** ChestX-ray14 (NIH Clinical Center) via [Kaggle](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia) por Paul Timothy Mooney
 - **Total de imagens:** 8.374 (subconjunto balanceado)
 - **Classes:** Normal (4.187) e Pneumonia (4.187)
 - **Divisão:** 74% treino (6.200), 18.5% validação (1.550), 7.5% teste (624)

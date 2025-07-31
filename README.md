@@ -26,7 +26,8 @@ Este Trabalho de Conclusão de Curso (TCC) da Pós-graduação em Ciência de Da
 ## Metodologia
 
 ### Dataset
-- **Base:** ChestX-ray14 (NIH Clinical Center)
+- **Base:** ChestX-ray14 (NIH Clinical Center) via [Kaggle](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia)
+- **Autor:** Paul Timothy Mooney
 - **Total:** 8.374 imagens balanceadas
 - **Classes:** Normal (4.187) e Pneumonia (4.187)
 - **Divisão:** 74% treino, 18.5% validação, 7.5% teste
