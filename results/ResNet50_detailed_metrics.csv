@@ -1,0 +1,2 @@
+accuracy,auc,sensitivity,specificity,precision,f1_score,training_time,epochs
+88.14,94.5,94.36,78.21,93.41,90.2,73.4,45

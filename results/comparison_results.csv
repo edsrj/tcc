@@ -1,0 +1,5 @@
+Arquitetura,Acuracia_Final,AUC,Tempo_Treinamento_min,Parametros_M,Epochs_Total,Threshold_Otimo,Sensibilidade,Especificidade,Precisao,F1_Score,Eficiencia
+VGG16,94.39,97.52,35.7,16.8,22,0.938,96.67,90.6,94.49,95.56,2.6439775910364145
+DenseNet121,91.99,96.64,286.2,8.3,31,0.998,97.69,82.91,94.97,93.49,0.3214185883997205
+ResNet50,88.14,94.5,73.4,24.9,45,0.603,94.36,78.21,93.41,90.2,1.200817438692098
+EfficientNetB0,65.87,67.58,71.9,5.3,27,0.511,85.64,32.91,68.02,75.82,0.9161335187760778
