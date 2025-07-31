@@ -109,8 +109,8 @@ models/*.keras
 models/*.h5
 models/*.pb
 
-# Large visualization files over 500KB
-assets/*.png
+# Large visualization files over 500KB (comentado para incluir imagens no GitHub)
+# assets/*.png  
 results/*.png
 
 # Temporary uploads (web app test files)
