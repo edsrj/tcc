@@ -143,6 +143,8 @@ A documentação completa está disponível em:
 ### Matriz de Confusão - VGG16
 ![Matriz de Confusão](assets/matriz_confusao_vgg16.png)
 
+*Todas as visualizações foram atualizadas e otimizadas para apresentação.*
+
 ## Contribuições Científicas
 
 ### Técnicas
