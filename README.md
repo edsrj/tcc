@@ -192,23 +192,11 @@ Este projeto está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICE
 
 ## Autor
 
-**Eduardo Dias**
+**Eduardo Dias dos Santos**
 - GitHub: [@edsrj](https://github.com/edsrj)
 - LinkedIn: [Eduardo Dias](https://www.linkedin.com/in/eduardodiassantos/)
-
-## Contribuições
-
-Contribuições são bem-vindas! Por favor, leia as diretrizes de contribuição e abra uma issue ou pull request.
-
-## Contato
-
-Para dúvidas sobre o projeto, metodologia ou resultados, entre em contato através do GitHub ou LinkedIn.
-
----
 
 **"A simplicidade pode ser virtude em aplicações médicas, onde robustez, interpretabilidade e eficiência são frequentemente mais importantes que sofisticação técnica."**
 
 *Este trabalho demonstra que a escolha arquitetural deve ser orientada pelo problema específico, não por tendências da literatura geral.*
 
----
-**Repositório atualizado e organizado para melhor navegação** 
