@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Tarefas de Classificação - Plataforma Clínica{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="mb-0"><i class="fas fa-microscope me-2"></i>Tarefas de Classificação Disponíveis</h3>
+            </div>
+            <div class="card-body">
+                <p class="lead">
+                    A plataforma foi generalizada para hospedar múltiplas tarefas de classificação de imagens médicas.
+                    Além da detecção de pneumonia em radiografias de tórax, novas tarefas podem ser registradas
+                    adicionando um módulo em <code>app/tasks/</code>.
+                </p>
+                <p class="text-muted">
+                    Tarefas marcadas como <span class="badge bg-warning text-dark">sem modelo</span>
+                    estão registradas mas ainda não têm pesos treinados.
+                    Use <code>scripts/train_task.py --task &lt;id&gt; --architecture &lt;arch&gt;</code> para treiná-las.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    {% for t in tasks %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card result-card h-100">
+            <div class="card-header">
+                <h5 class="mb-1">{{ t.name }}</h5>
+                <small class="text-light">
+                    <i class="fas fa-tag me-1"></i>{{ t.modality }} &middot;
+                    <i class="fas fa-layer-group me-1"></i>{{ t.problem_type }}
+                </small>
+            </div>
+            <div class="card-body">
+                <p>{{ t.description }}</p>
+                <p><strong>Classes ({{ t.labels|length }}):</strong></p>
+                <div class="mb-3">
+                    {% for label in t.labels %}
+                        <span class="badge bg-secondary me-1 mb-1">{{ label }}</span>
+                    {% endfor %}
+                </div>
+                {% if t.has_models %}
+                    <p><strong>Arquiteturas disponíveis:</strong></p>
+                    <div>
+                        {% for arch in t.available_architectures %}
+                            <span class="badge bg-success me-1">{{ arch }}</span>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <span class="badge bg-warning text-dark">sem modelo treinado</span>
+                {% endif %}
+            </div>
+            <div class="card-footer bg-transparent">
+                <small class="text-muted"><code>task_id: {{ t.id }}</code></small>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info">
+            Nenhuma tarefa registrada. Verifique <code>app/tasks/__init__.py</code>.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-code me-2"></i>API v2 — Endpoint Genérico</h5>
+            </div>
+            <div class="card-body">
+                <p>Para fazer uma predição programática em qualquer tarefa:</p>
+<pre class="bg-light p-3 rounded"><code>POST /upload              # multipart: file=&lt;imagem ou PDF&gt;
+POST /v2/predict          # JSON:
+{
+  "filename": "&lt;nome devolvido pelo /upload&gt;",
+  "task_id":  "chest_pneumonia" | "skin_isic" | "retina_aptos" | "brain_mri",
+  "model":    "VGG16" | "DenseNet121" | ...   (opcional)
+  "ensemble": true | false                    (opcional)
+}
+
+Resposta:
+{
+  "task": {"id": "...", "name": "...", "labels": [...]},
+  "predicted_class": "&lt;label&gt;",
+  "confidence": 94.39,
+  "predictions": {"label1": 94.39, "label2": 5.61, ...},
+  "clinical_interpretation": "...",
+  ...
+}</code></pre>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
