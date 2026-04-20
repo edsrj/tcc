@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Laudo — {{ task.name }}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+            @bottom-right {
+                content: "Página " counter(page) " de " counter(pages);
+                font-size: 9pt;
+                color: #666;
+            }
+        }
+        body {
+            font-family: "Helvetica", "Arial", sans-serif;
+            color: #222;
+            font-size: 10.5pt;
+            line-height: 1.4;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 6px;
+            font-size: 18pt;
+            margin-top: 0;
+        }
+        h2 {
+            color: #2c3e50;
+            font-size: 13pt;
+            margin-top: 20px;
+            border-left: 4px solid #3498db;
+            padding-left: 8px;
+        }
+        table.meta {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+        table.meta td {
+            padding: 4px 6px;
+            vertical-align: top;
+            border-bottom: 1px solid #eee;
+        }
+        table.meta td.label {
+            width: 35%;
+            font-weight: bold;
+            color: #444;
+        }
+        .prediction-card {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 12px;
+            margin-top: 12px;
+            page-break-inside: avoid;
+        }
+        .prediction-card img {
+            max-width: 240px;
+            max-height: 240px;
+            border: 1px solid #ccc;
+            float: right;
+            margin-left: 12px;
+        }
+        .bar {
+            background: #eee;
+            border-radius: 3px;
+            overflow: hidden;
+            height: 14px;
+            margin-bottom: 4px;
+        }
+        .bar-fill {
+            background: #3498db;
+            height: 100%;
+        }
+        .label-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 9.5pt;
+            margin-top: 6px;
+        }
+        .disclaimer {
+            margin-top: 30px;
+            padding: 12px;
+            background: #fff3cd;
+            border-left: 4px solid #f39c12;
+            font-size: 10pt;
+            color: #856404;
+        }
+        .disclaimer strong {
+            color: #b75d02;
+        }
+        .header-meta {
+            color: #666;
+            font-size: 9pt;
+        }
+    </style>
+</head>
+<body>
+    <h1>Laudo de Análise por Inteligência Artificial</h1>
+    <p class="header-meta">
+        <strong>Tarefa:</strong> {{ task.name }} ({{ task.modality }}) &middot;
+        <strong>Gerado em:</strong> {{ generated_at }}
+        {% if source_pdf %} &middot; <strong>Documento-origem:</strong> {{ source_pdf }}{% endif %}
+    </p>
+
+    <h2>1. Identificação do Paciente</h2>
+    <table class="meta">
+        <tr><td class="label">Nome</td><td>{{ metadata.patient_name or "Não informado" }}</td></tr>
+        <tr><td class="label">Prontuário</td><td>{{ metadata.patient_id or "Não informado" }}</td></tr>
+        <tr><td class="label">Idade</td><td>{{ metadata.patient_age or "Não informada" }}</td></tr>
+        <tr><td class="label">Sexo</td><td>{{ metadata.patient_sex or "Não informado" }}</td></tr>
+    </table>
+
+    <h2>2. Dados do Exame</h2>
+    <table class="meta">
+        <tr><td class="label">Data do exame</td><td>{{ metadata.exam_date or "Não informada" }}</td></tr>
+        <tr><td class="label">Modalidade</td><td>{{ metadata.modality or task.modality }}</td></tr>
+        <tr><td class="label">Médico solicitante</td><td>{{ metadata.referring_physician or "Não informado" }}</td></tr>
+        <tr><td class="label">Indicação clínica</td><td>{{ metadata.clinical_indication or "Não informada" }}</td></tr>
+    </table>
+
+    <h2>3. Análise por IA</h2>
+    {% if predictions %}
+        {% for p in predictions %}
+        <div class="prediction-card">
+            {% if p.image_b64 %}
+                <img src="data:image/png;base64,{{ p.image_b64 }}" alt="Imagem analisada">
+            {% endif %}
+            <p><strong>Imagem:</strong> {{ p.image_name }}</p>
+            <p>
+                <strong>Classe predita:</strong> {{ p.predicted_class }}
+                ({{ "%.1f"|format(p.confidence) }}% de confiança)
+            </p>
+            {% for label, prob in p.probabilities.items() %}
+                <div class="label-row">
+                    <span>{{ label }}</span>
+                    <span>{{ "%.1f"|format(prob) }}%</span>
+                </div>
+                <div class="bar"><div class="bar-fill" style="width: {{ prob }}%;"></div></div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>Nenhuma predição gerada.</p>
+    {% endif %}
+
+    <h2>4. Achados Extraídos do Documento</h2>
+    <p>{{ metadata.findings or "Sem achados textuais extraídos do documento original." }}</p>
+
+    <div class="disclaimer">
+        <strong>Aviso:</strong> Este laudo foi gerado automaticamente por um sistema de
+        apoio ao diagnóstico baseado em redes neurais convolucionais. Resultados são
+        <strong>probabilísticos</strong> e dependem da qualidade da imagem, do
+        protocolo de aquisição e dos dados usados no treinamento. <strong>Esta
+        ferramenta não substitui avaliação médica profissional.</strong> Toda
+        decisão clínica deve ser validada por profissional habilitado.
+    </div>
+</body>
+</html>

@@ -1,258 +1,269 @@
 #!/usr/bin/env python3
 """
-Classe para carregar modelos treinados e fazer predições
-Focado na aplicação web para diagnóstico de pneumonia
+Predição genérica para qualquer `ClinicalTask` registrado.
+
+O `ClinicalPredictor` é agnóstico de tarefa: ele consulta o registry,
+aplica o preprocessing correto por backbone (VGG/ResNet/DenseNet/EfficientNet),
+e devolve um payload uniforme `{label: probabilidade}`.
+
+Mantemos `PneumoniaPredictor` como subclasse fina — backward-compat para
+código antigo que instanciava diretamente.
 """
+from __future__ import annotations
 
 import numpy as np
-import tensorflow as tf
-from tensorflow.keras.applications import VGG16, ResNet50, DenseNet121, EfficientNetB0
-from tensorflow.keras.preprocessing import image
 from pathlib import Path
-import cv2
 from PIL import Image
-import json
-import os
 
-class PneumoniaPredictor:
+import tensorflow as tf
+from tensorflow.keras.applications import (
+    densenet as keras_densenet,
+    efficientnet as keras_efficientnet,
+    resnet50 as keras_resnet,
+    vgg16 as keras_vgg,
+)
+
+from tasks import ClinicalTask, PreprocessingMode, task_registry
+
+
+def _resolve_models_dir(explicit: Path | str | None) -> Path:
+    """Resolve `models/` relativo à raiz do repo, ou usa caminho explícito."""
+    if explicit is not None:
+        return Path(explicit)
+    parent = Path(__file__).parent.parent / "models"
+    if parent.exists():
+        return parent
+    if Path("models").exists():
+        return Path("models")
+    return parent  # mesmo que não exista, devolvemos p/ mensagens de erro consistentes
+
+
+def _apply_preprocessing(img_array: np.ndarray, mode: PreprocessingMode) -> np.ndarray:
     """
-    Classe para predição de pneumonia usando modelos CNN treinados
+    Aplica o preprocessing correto por backbone. Este é o bug que derrubou a
+    EfficientNetB0 para 65% no projeto original — alimentá-la com [0,1] em vez
+    de [0,255] faz a rede treinar sem aprender.
     """
-    
-    def __init__(self, models_dir=None):
-        # Detectar automaticamente o diretório dos modelos
-        if models_dir is None:
-            # Tentar primeiro no diretório pai (quando executado de dentro de app/)
-            parent_models = Path(__file__).parent.parent / 'models'
-            # Depois tentar no diretório atual (quando executado do raiz)
-            current_models = Path('models')
-            
-            if parent_models.exists():
-                models_dir = parent_models
-            elif current_models.exists():
-                models_dir = current_models
-            else:
-                # Último recurso: tentar ambos os caminhos relativos
-                models_dir = Path('../models')
-        
-        self.models_dir = Path(models_dir)
-        self.models = {}
-        
-        # Debug: mostrar diretório de modelos sendo usado
-        print(f"🔍 Diretório de modelos configurado: {self.models_dir}")
-        print(f"   Caminho absoluto: {self.models_dir.absolute()}")
-        print(f"   Existe: {self.models_dir.exists()}")
-        
-        self.model_info = {
-            'VGG16': {
-                'accuracy': 94.39,
-                'sensitivity': 96.67,
-                'specificity': 90.60,
-                'precision': 94.49,
-                'auc': 97.52,
-                'description': 'Melhor modelo geral com excelente balanceamento'
-            },
-            'DenseNet121': {
-                'accuracy': 91.99,
-                'sensitivity': 93.33,
-                'specificity': 89.74,
-                'precision': 93.83,
-                'auc': 96.48,
-                'description': 'Segunda melhor opção, boa eficiência'
-            },
-            'ResNet50': {
-                'accuracy': 88.14,
-                'sensitivity': 91.28,
-                'specificity': 83.33,
-                'precision': 89.66,
-                'auc': 93.85,
-                'description': 'Desempenho intermediário, rápido'
-            },
-            'EfficientNetB0': {
-                'accuracy': 65.87,
-                'sensitivity': 85.64,
-                'specificity': 32.91,
-                'precision': 68.04,
-                'auc': 69.23,
-                'description': 'Menor performance, mais conservador'
-            }
-        }
-        
-    def load_model(self, model_name):
-        """Carrega modelo específico"""
-        model_path = self.models_dir / f"{model_name}_final.keras"
-        if model_path.exists():
-            try:
-                model = tf.keras.models.load_model(model_path)
-                self.models[model_name] = model
-                print(f"✅ Modelo {model_name} carregado com sucesso de {model_path}")
-                return True
-            except Exception as e:
-                print(f"❌ Erro ao carregar {model_name}: {e}")
-                return False
-        else:
-            print(f"❌ Modelo {model_name} não encontrado em {model_path}")
-            # Debug: listar arquivos disponíveis
-            if self.models_dir.exists():
-                available_files = list(self.models_dir.glob("*.keras"))
-                print(f"   Arquivos .keras disponíveis em {self.models_dir}:")
-                for file in available_files:
-                    print(f"   - {file.name}")
-            else:
-                print(f"   Diretório {self.models_dir} não existe!")
+    if mode == PreprocessingMode.RESCALE_01:
+        return img_array.astype("float32") / 255.0
+    arr = img_array.astype("float32")  # preprocess_input espera [0, 255]
+    if mode == PreprocessingMode.VGG:
+        return keras_vgg.preprocess_input(arr)
+    if mode == PreprocessingMode.RESNET:
+        return keras_resnet.preprocess_input(arr)
+    if mode == PreprocessingMode.DENSENET:
+        return keras_densenet.preprocess_input(arr)
+    if mode == PreprocessingMode.EFFICIENTNET:
+        return keras_efficientnet.preprocess_input(arr)
+    raise ValueError(f"Preprocessing mode não suportado: {mode}")
+
+
+class ClinicalPredictor:
+    """Preditor genérico — carrega modelos por tarefa e faz inferência."""
+
+    def __init__(self, models_dir: Path | str | None = None) -> None:
+        self.models_dir = _resolve_models_dir(models_dir)
+        # models[(task_id, arch)] = keras.Model
+        self.models: dict[tuple[str, str], tf.keras.Model] = {}
+        print(f"🔍 Diretório de modelos: {self.models_dir.absolute()}  (existe={self.models_dir.exists()})")
+
+    # ---------- carregamento ----------
+
+    def load_model(self, task_id: str, arch: str) -> bool:
+        task = task_registry.get(task_id)
+        model_path = task.model_path(self.models_dir, arch)
+        if not model_path.exists():
+            print(f"❌ Modelo {arch} para '{task_id}' não encontrado em {model_path}")
             return False
-    
-    def load_all_models(self):
-        """Carrega todos os modelos disponíveis"""
-        for model_name in self.model_info.keys():
-            self.load_model(model_name)
-    
-    def preprocess_image(self, image_path, target_size=(224, 224)):
-        """
-        Pré-processa imagem para predição
-        """
         try:
-            # Carregar imagem
+            self.models[(task_id, arch)] = tf.keras.models.load_model(model_path)
+            print(f"✅ Carregado {arch} para '{task_id}' de {model_path}")
+            return True
+        except Exception as e:
+            print(f"❌ Erro carregando {arch} para '{task_id}': {e}")
+            return False
+
+    def load_task(self, task_id: str) -> int:
+        """Carrega todas as arquiteturas disponíveis de uma tarefa. Retorna quantas subiram."""
+        task = task_registry.get(task_id)
+        return sum(self.load_model(task_id, arch) for arch in task.architectures)
+
+    def load_all(self) -> None:
+        """Carrega todas as tarefas registradas (silencia ausentes)."""
+        for task in task_registry.all():
+            self.load_task(task.id)
+
+    # ---------- preprocessing ----------
+
+    def preprocess_image(self, image_path: str | Path, task: ClinicalTask) -> np.ndarray | None:
+        try:
             img = Image.open(image_path)
-            
-            # Converter para RGB se necessário
-            if img.mode != 'RGB':
-                img = img.convert('RGB')
-            
-            # Redimensionar
-            img = img.resize(target_size)
-            
-            # Converter para array numpy
-            img_array = np.array(img)
-            
-            # Normalizar pixels para [0,1]
-            img_array = img_array.astype('float32') / 255.0
-            
-            # Expandir dimensões para batch
-            img_array = np.expand_dims(img_array, axis=0)
-            
-            return img_array
-            
+            if img.mode != "RGB":
+                img = img.convert("RGB")
+            img = img.resize(task.input_size)
+            arr = np.array(img)
+            arr = _apply_preprocessing(arr, task.preprocessing_mode)
+            return np.expand_dims(arr, axis=0)
         except Exception as e:
-            print(f"Erro no pré-processamento da imagem: {e}")
+            print(f"Erro no preprocessing: {e}")
             return None
-    
-    def predict_single_model(self, model_name, image_path):
+
+    # ---------- predição ----------
+
+    def _raw_to_label_probs(self, raw: np.ndarray, task: ClinicalTask) -> dict[str, float]:
         """
-        Faz predição com um modelo específico
+        Converte a saída bruta do modelo em `{label: probabilidade}`.
+
+        - Binário: 1 neurônio sigmoide = P(label[1]). `label[0]` é complemento.
+        - Multi-class: N neurônios softmax (já somam 1).
+        - Multi-label: N neurônios sigmoide, cada um independente.
         """
-        if model_name not in self.models:
-            if not self.load_model(model_name):
-                return None
-        
-        # Pré-processar imagem
-        processed_image = self.preprocess_image(image_path)
-        if processed_image is None:
+        vec = raw[0]
+        if task.is_binary:
+            pos = float(vec[0])
+            return {task.labels[0]: 1.0 - pos, task.labels[1]: pos}
+        return {label: float(p) for label, p in zip(task.labels, vec)}
+
+    def predict_single(self, task_id: str, arch: str, image_path: str | Path) -> dict | None:
+        task = task_registry.get(task_id)
+        key = (task_id, arch)
+        if key not in self.models and not self.load_model(task_id, arch):
             return None
-        
-        # Fazer predição
+        x = self.preprocess_image(image_path, task)
+        if x is None:
+            return None
         try:
-            model = self.models[model_name]
-            prediction = model.predict(processed_image, verbose=0)
-            
-            # Interpretar resultado
-            pneumonia_prob = float(prediction[0][0])  # Probabilidade de pneumonia
-            normal_prob = 1 - pneumonia_prob  # Probabilidade de normal
-            
-            predicted_class = "PNEUMONIA" if pneumonia_prob > 0.5 else "NORMAL"
-            confidence = max(pneumonia_prob, normal_prob)
-            
-            return {
-                'model': model_name,
-                'predicted_class': predicted_class,
-                'confidence': confidence,
-                'probabilities': {
-                    'pneumonia': pneumonia_prob,
-                    'normal': normal_prob
-                },
-                'metrics': self.model_info[model_name]
-            }
-            
+            raw = self.models[key].predict(x, verbose=0)
         except Exception as e:
-            print(f"Erro na predição com {model_name}: {e}")
+            print(f"Erro na predição {arch}/{task_id}: {e}")
             return None
-    
-    def predict_ensemble(self, image_path, models_to_use=None):
-        """
-        Faz predição usando ensemble de modelos
-        """
-        if models_to_use is None:
-            models_to_use = ['VGG16', 'DenseNet121', 'ResNet50']  # Top 3 modelos
-        
-        results = []
-        pneumonia_probs = []
-        
-        for model_name in models_to_use:
-            result = self.predict_single_model(model_name, image_path)
-            if result:
-                results.append(result)
-                pneumonia_probs.append(result['probabilities']['pneumonia'])
-        
-        if not results:
-            return None
-        
-        # Média ponderada baseada na acurácia
-        weights = [self.model_info[r['model']]['accuracy'] for r in results]
-        total_weight = sum(weights)
-        
-        # Probabilidade ensemble
-        ensemble_pneumonia_prob = sum(p * w for p, w in zip(pneumonia_probs, weights)) / total_weight
-        ensemble_normal_prob = 1 - ensemble_pneumonia_prob
-        
-        predicted_class = "PNEUMONIA" if ensemble_pneumonia_prob > 0.5 else "NORMAL"
-        confidence = max(ensemble_pneumonia_prob, ensemble_normal_prob)
-        
+        probs = self._raw_to_label_probs(raw, task)
+        top_label = max(probs, key=probs.get)
         return {
-            'ensemble_result': {
-                'predicted_class': predicted_class,
-                'confidence': confidence,
-                'probabilities': {
-                    'pneumonia': ensemble_pneumonia_prob,
-                    'normal': ensemble_normal_prob
-                }
-            },
-            'individual_results': results,
-            'models_used': models_to_use
+            "task_id": task_id,
+            "model": arch,
+            "predicted_class": top_label,
+            "confidence": probs[top_label],
+            "probabilities": probs,
+            "metrics": task.architecture_metrics.get(arch, {}),
         }
-    
-    def get_clinical_interpretation(self, result):
-        """
-        Fornece interpretação clínica do resultado
-        """
-        if not result:
-            return "Erro na análise da imagem"
-        
-        predicted_class = result.get('predicted_class', 'UNKNOWN')
-        confidence = result.get('confidence', 0)
-        
-        if predicted_class == "PNEUMONIA":
-            if confidence > 0.9:
-                return "⚠️  ALTO RISCO: Sinais claros sugestivos de pneumonia. Consulte um médico imediatamente."
-            elif confidence > 0.7:
-                return "🔶 RISCO MODERADO: Possíveis sinais de pneumonia. Recomenda-se avaliação médica."
+
+    def predict_ensemble(
+        self,
+        task_id: str,
+        image_path: str | Path,
+        archs: list[str] | None = None,
+    ) -> dict | None:
+        task = task_registry.get(task_id)
+        if archs is None:
+            # Usa top-3 por acurácia reportada; cai para todas se não houver métricas.
+            metrics = task.architecture_metrics
+            if metrics:
+                archs = sorted(
+                    task.architectures,
+                    key=lambda a: metrics.get(a, {}).get("accuracy", 0),
+                    reverse=True,
+                )[:3]
             else:
-                return "🔸 RISCO BAIXO: Alguns sinais sugestivos. Monitore sintomas e consulte se necessário."
-        else:
-            if confidence > 0.9:
-                return "✅ BAIXO RISCO: Imagem aparenta normalidade. Continue monitoramento preventivo."
-            elif confidence > 0.7:
-                return "🔵 PROVÁVEL NORMAL: Imagem com poucas alterações suspeitas."
-            else:
-                return "❓ INCONCLUSIVO: Análise incerta. Recomenda-se nova imagem ou avaliação médica."
-    
-    def get_available_models(self):
-        """Retorna lista de modelos disponíveis"""
-        available = []
-        for model_name in self.model_info.keys():
-            model_path = self.models_dir / f"{model_name}_final.keras"
-            if model_path.exists():
-                available.append({
-                    'name': model_name,
-                    'info': self.model_info[model_name]
-                })
-        return available 
+                archs = task.architectures[:3]
+
+        individual = []
+        per_arch_probs: list[dict[str, float]] = []
+        weights: list[float] = []
+
+        for arch in archs:
+            r = self.predict_single(task_id, arch, image_path)
+            if r is None:
+                continue
+            individual.append(r)
+            per_arch_probs.append(r["probabilities"])
+            # Peso = acurácia reportada (fallback = 1.0)
+            w = task.architecture_metrics.get(arch, {}).get("accuracy", 1.0)
+            weights.append(float(w))
+
+        if not individual:
+            return None
+
+        total = sum(weights)
+        ensemble_probs: dict[str, float] = {label: 0.0 for label in task.labels}
+        for probs, w in zip(per_arch_probs, weights):
+            for label in task.labels:
+                ensemble_probs[label] += probs[label] * w / total
+
+        top_label = max(ensemble_probs, key=ensemble_probs.get)
+        return {
+            "task_id": task_id,
+            "ensemble_result": {
+                "predicted_class": top_label,
+                "confidence": ensemble_probs[top_label],
+                "probabilities": ensemble_probs,
+            },
+            "individual_results": individual,
+            "models_used": [r["model"] for r in individual],
+        }
+
+    # ---------- utilitários de UI ----------
+
+    def get_clinical_interpretation(self, task_id: str, result_or_probs: dict) -> str:
+        """`result_or_probs` aceita tanto um dict de predict_single quanto `{label: p}`."""
+        task = task_registry.get(task_id)
+        probs = result_or_probs.get("probabilities", result_or_probs)
+        if task.interpret_fn is not None:
+            return task.interpret_fn(probs)
+        top_label = max(probs, key=probs.get)
+        return f"Classe predita: {top_label} ({probs[top_label]:.1%})"
+
+    def get_available_models(self, task_id: str) -> list[dict]:
+        task = task_registry.get(task_id)
+        return [
+            {"name": arch, "info": task.architecture_metrics.get(arch, {})}
+            for arch in task.architectures
+            if task.model_path(self.models_dir, arch).exists()
+        ]
+
+    def get_available_tasks(self) -> list[dict]:
+        out = []
+        for task in task_registry.all():
+            available_archs = [
+                arch for arch in task.architectures
+                if task.model_path(self.models_dir, arch).exists()
+            ]
+            out.append({
+                "id": task.id,
+                "name": task.name,
+                "modality": task.modality,
+                "labels": task.labels,
+                "problem_type": task.problem_type.value,
+                "description": task.description,
+                "available_architectures": available_archs,
+                "has_models": bool(available_archs),
+            })
+        return out
+
+
+class PneumoniaPredictor(ClinicalPredictor):
+    """
+    Compat: instanciação antiga `PneumoniaPredictor()` continua funcionando.
+    Delega à tarefa `chest_pneumonia`.
+    """
+
+    TASK_ID = "chest_pneumonia"
+
+    def load_all_models(self) -> None:  # nome antigo
+        self.load_task(self.TASK_ID)
+
+    def predict_single_model(self, model_name: str, image_path) -> dict | None:
+        return self.predict_single(self.TASK_ID, model_name, image_path)
+
+    def predict_ensemble(self, image_path, models_to_use=None) -> dict | None:  # noqa: D401
+        return super().predict_ensemble(self.TASK_ID, image_path, models_to_use)
+
+    def get_available_models(self, task_id: str | None = None) -> list[dict]:  # type: ignore[override]
+        return super().get_available_models(task_id or self.TASK_ID)
+
+    def get_clinical_interpretation(self, result) -> str:  # type: ignore[override]
+        return super().get_clinical_interpretation(self.TASK_ID, result)
+
+    @property
+    def model_info(self) -> dict:
+        return task_registry.get(self.TASK_ID).architecture_metrics
